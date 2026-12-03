@@ -1,0 +1,294 @@
+/* Tipos de letra de Google Fonts: Creepster (títulos) y Lora (texto) */
+@import url("https://fonts.googleapis.com/css2?family=Creepster&family=Lora:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+
+/* 1. VARIABLES
+   Nombres para colores, letras y espacios. Se usan con var(--nombre),
+   así si quieres cambiar un color lo cambias solo aquí. */
+:root {
+  --c-nit: #050b08;
+  --c-nit-2: #10201a;
+  --c-paper: #eef0e3;
+  --c-gel: #d9e2d3;
+  --c-gel-fosc: #7f9486;
+  --c-tinta: #141f1a;
+  --c-tinta-suau: #3d4f46;
+  --c-sang: #a80d24;
+  --c-sang-fosc: #69061¡;
+  --c-pi: #1b4d38;
+  --c-zombi: #a8e048;
+  --c-zombi-fosc: #3c5e12;
+  --c-lluna: #eaf5b8;
+
+  --f-titol: "Creepster", Impact, fantasy;
+  --f-text: "Lora", Georgia, serif;
+  --f-codi: Consolas, "Courier New", monospace;
+
+  --espai-1: 0.5rem;
+  --espai-2: 1rem;
+  --espai-3: 1.5rem;
+  --espai-4: 2.5rem;
+  --amplada-max: 1200px;
+  --amplada-lateral: 18rem;
+}
+
+/* 2. BASE (reglas generales de toda la página) */
+* { box-sizing: border-box; }   /* el ancho incluye borde y relleno */
+
+body {
+  margin: 0;
+  font-family: var(--f-text);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--c-tinta);
+  background: #0b120e;
+}
+
+h1, h2, h3 { margin: 0; }
+p { max-width: 68ch; margin: 0 0 var(--espai-2); }   /* 68ch = unos 68 caracteres de ancho */
+
+/* 3. ACCESIBILIDAD */
+/* Recuadro que se ve al navegar con la tecla Tab */
+:focus-visible { outline: 3px solid var(--c-sang); outline-offset: 3px; }
+
+/* Enlace "saltar al contenido": escondido arriba, aparece al seleccionarlo con el teclado */
+.skip-link {
+  position: absolute;
+  top: -4rem;
+  left: var(--espai-2);
+  padding: 0.7rem 1.1rem;
+  background: var(--c-zombi);
+  color: var(--c-nit);
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus { top: 0; }
+
+/* 4. CABECERA */
+.site-header {
+  position: relative;                /* la nieve se coloca respecto a la cabecera */
+  isolation: isolate;                /* la nieve queda detrás del texto pero delante del fondo */
+  display: flex;                     /* título y menú, uno debajo del otro */
+  flex-direction: column;
+  align-items: center;               /* centra título y menú */
+  text-align: center;                /* centra también el texto */
+  gap: var(--espai-3);
+  padding: var(--espai-4) var(--espai-3) 4rem;
+  color: #eef3e4;
+  border-bottom: 6px solid var(--c-sang);
+  background:
+    url("3d8f31e45f67a7419bf5a84d05adc3f7.gif") right 24% top 0 / 120px auto no-repeat,   /* zombi pequeño */
+    url("3d8f31e45f67a7419bf5a84d05adc3f7.gif") right 6% top 0 / 175px auto no-repeat,    /* zombi grande */
+    radial-gradient(circle 2.4rem at 12% 5rem, var(--c-lluna) 95%, transparent 100%),     /* luna */
+    linear-gradient(180deg, var(--c-nit) 0%, var(--c-nit-2) 100%);                        /* cielo */
+}
+
+/* Nieve: una capa transparente con 6 copos de distinto tamaño que caen sin parar.
+   Cada copo es un círculo (radial-gradient) que se repite en una "baldosa" cuadrada;
+   como cada baldosa tiene un tamaño distinto, los copos no caen alineados. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;                    /* ocupa toda la cabecera */
+  z-index: -1;                 /* detrás del título y el menú */
+  pointer-events: none;        /* no bloquea los clics */
+  background-image:
+    radial-gradient(circle 2px at 30px 40px, #fff 60%, transparent),
+    radial-gradient(circle 3px at 120px 60px, #fff 60%, transparent),
+    radial-gradient(circle 2px at 60px 150px, #fff 60%, transparent),
+    radial-gradient(circle 4px at 190px 90px, #fff 50%, transparent),
+    radial-gradient(circle 3px at 100px 220px, #fff 60%, transparent),
+    radial-gradient(circle 5px at 270px 130px, #fff 30%, transparent);
+  background-size: 130px 130px, 170px 170px, 210px 210px, 250px 250px, 310px 310px, 370px 370px;
+  animation: neu 6s linear infinite;
+}
+
+/* La animación baja cada capa justo el alto de su baldosa, así el bucle no se nota */
+@keyframes neu {
+  from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+  to   { background-position: 0 130px, 0 170px, 0 210px, 0 250px, 0 310px, 0 370px; }
+}
+
+/* Si la persona tiene activada la opción de "reducir movimiento", la nieve se queda quieta */
+@media (prefers-reduced-motion: reduce) {
+  .site-header::before { animation: none; }
+}
+
+.brand h1 {
+  font-family: var(--f-titol);
+  font-weight: normal;
+  font-size: 4rem;
+  color: #eef3e4;
+  text-shadow: 3px 3px 0 var(--c-sang);   /* sombra roja */
+}
+
+.brand .mark { color: var(--c-zombi); text-shadow: 3px 3px 0 #1c380b; }   /* palabra en verde */
+
+.tagline { margin: var(--espai-1) 0 0; font-size: 1.2rem; font-style: italic; color: #b9d3b0; }
+
+/* Menú: enlaces en fila */
+.main-nav ul {
+  display: flex;
+  flex-wrap: wrap;           /* si no caben, pasan a la línea de abajo */
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;          /* quita los puntos de la lista */
+  justify-content: center;   /* centra los botones */
+}
+
+.main-nav a {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--c-zombi);
+  background: var(--c-nit);
+  color: #eef3e4;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.main-nav a:hover,
+.main-nav a:focus-visible { background: var(--c-zombi); color: var(--c-nit); }
+
+/* 5. DISTRIBUCIÓN: contenido a la izquierda, columna lateral a la derecha */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr var(--amplada-lateral);   /* 1fr = todo el espacio que sobra */
+  gap: var(--espai-4);
+  align-items: start;
+  max-width: var(--amplada-max);
+  margin: 0 auto;                                       /* centra la web */
+  padding: var(--espai-4) var(--espai-3);
+}
+
+.content {
+  padding: var(--espai-3) var(--espai-4);
+  background: var(--c-paper);
+  border: 1px solid var(--c-gel-fosc);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.65);
+}
+
+.sidebar {
+  position: sticky;          /* se queda visible al hacer scroll */
+  top: var(--espai-2);
+  padding: var(--espai-3);
+  background: var(--c-paper);
+  border: 2px dashed var(--c-sang);
+}
+
+.sidebar h2 { font-size: 1.45rem; color: var(--c-sang); margin-bottom: var(--espai-2); }
+.sidebar h3 { font-size: 1.15rem; color: var(--c-pi); margin: var(--espai-3) 0 var(--espai-1); }
+.sidebar ul { margin: 0; padding: 0; list-style: none; }
+.sidebar li { padding: 0.5rem 0; border-bottom: 1px dotted var(--c-gel-fosc); }
+.sidebar li:last-child { border-bottom: 0; }
+.sidebar p { margin: 0; font-size: 0.95rem; color: var(--c-tinta-suau); }
+
+/* "Cámara de seguridad" con el zombi caminando, al final de la columna lateral */
+.sidebar::after {
+  content: "● REC  CAM-03 · ZOMBI DETECTAT";
+  display: block;
+  height: 14.5rem;
+  margin-top: var(--espai-3);
+  padding: 0.5rem;
+  border: 3px solid var(--c-tinta);
+  font-family: var(--f-codi);
+  font-size: 0.7rem;
+  font-weight: bold;
+  color: #ff5a5a;
+  background: url("plants-vs-zombies-zombie.gif") center bottom / cover no-repeat #3d393d;
+}
+
+/* 6. PIE DE PÁGINA */
+.site-footer {
+  margin-top: var(--espai-4);
+  padding: var(--espai-3);
+  text-align: center;
+  color: #b9d3b0;
+  background: var(--c-nit);
+  border-top: 6px solid var(--c-sang);
+}
+
+.site-footer p { max-width: none; margin: 0; }
+
+/* 7. SECCIONES Y TÍTULOS */
+.content > section {
+  margin-bottom: var(--espai-4);
+  padding-bottom: var(--espai-4);
+  border-bottom: 2px dashed var(--c-gel-fosc);
+}
+.content > section:last-child { border-bottom: 0; }   /* la última sin línea */
+
+.content h2 {
+  margin-bottom: var(--espai-2);
+  font-family: var(--f-titol);
+  font-weight: normal;
+  font-size: 2.2rem;
+  color: var(--c-sang);
+}
+.content h2::before { content: "☣ "; color: var(--c-zombi-fosc); }   /* símbolo delante del título */
+.content h3 { margin: var(--espai-3) 0 var(--espai-1); font-size: 1.35rem; color: var(--c-pi); }
+
+/* 8. TEXTO EN LÍNEA (etiquetas pequeñas dentro de los párrafos) */
+cite { font-style: italic; color: var(--c-tinta-suau); }
+abbr[title] { text-decoration: underline dotted; cursor: help; }
+q { quotes: "«" "»"; font-style: italic; color: var(--c-sang-fosc); }
+time { font-weight: bold; color: var(--c-sang); }
+address { font-style: italic; color: var(--c-tinta-suau); }
+mark { background: var(--c-zombi); color: var(--c-tinta); font-weight: bold; }
+code { background: var(--c-gel); color: #0f3b2a; font-family: var(--f-codi); }
+
+/* 9. LISTAS */
+ul, ol { margin: 0 0 var(--espai-2); padding-left: 1.5rem; }
+li { margin-bottom: 0.45rem; }
+
+.content ul { list-style-type: "☠  "; }                      /* calavera en vez de punto */
+.content li::marker { color: var(--c-sang); }                /* la calavera en rojo */
+#missio ol { list-style-type: "☐  "; }                       /* casillas en la lista de la misión */
+
+/* 10. TABLAS */
+table {
+  width: 100%;
+  margin-bottom: var(--espai-2);
+  border-collapse: collapse;                 /* une los bordes de las celdas */
+  border: 2px solid var(--c-tinta);
+}
+
+caption { padding-bottom: var(--espai-1); text-align: left; font-weight: bold; font-style: italic; }
+
+th, td { padding: 0.7rem 0.85rem; text-align: left; vertical-align: top; border: 1px solid var(--c-gel-fosc); }
+
+thead th { background: var(--c-tinta); color: #eef3e4; }
+tbody tr:nth-child(even) { background: #e6ebdf; }     /* filas pares de otro tono */
+tbody tr:hover { background: #f6d9de; }               /* la fila cambia al pasar el ratón */
+tbody th[scope="row"] { background: var(--c-gel); }
+
+/* Tabla de personajes: primera y última columna en negrita, la última centrada */
+#personatges td:first-child,
+#personatges td:last-child { font-weight: bold; }
+#personatges td:last-child,
+#personatges thead th:last-child { text-align: center; }
+
+/* Tabla de riesgo: datos centrados y última columna en rojo */
+#taula-risc td,
+#taula-risc thead th { text-align: center; }
+#taula-risc td:last-child { background: #f5d8dd; color: var(--c-sang); font-weight: bold; }
+
+/* 11. CRONOLOGÍA: lista con una línea vertical verde a la izquierda */
+#cronologia li:last-child { font-weight: bold; color: var(--c-sang-fosc); }   /* el último evento destaca */
+
+/* 12. MAPA, CITA Y DESPLEGABLES */
+figure { margin: var(--espai-2) 0 0; }
+
+/* Mapa de Vila Roure (cualquier elemento del HTML con class="mapa").
+   Lleva marco claro y sombra roja. */
+.mapa {
+  display: block;
+  width: 100%;
+  background: url("mapa-vila-roure.png");   /* la imagen del mapa */
+}
+
+/* Si en el HTML el mapa es una etiqueta <img>, esto fuerza a que muestre
+   esta imagen aunque su src esté mal escrito (funciona en Chrome y Edge) */
+img.mapa { content: url("mapa-vila-roure.png"); }
+
+figcaption { margin-top: var(--espai-2); text-align: center; font-size: 0.95rem; color: var(--c-tinta-suau); }
